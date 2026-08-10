@@ -173,6 +173,15 @@ for (const page of formalPages) {
   }
   for (const image of page.images) {
     if (image.alt === undefined) fail(`${page.route}: image ${image.src} has no alt attribute`);
+    if (image.src === '/arena-grid.svg' && image.alt !== '') {
+      fail(`${page.route}: decorative arena grid must use an empty alt`);
+    }
+    if (image.src === '/arena-grid.svg' && !/role=["']presentation["']/i.test(image.tag)) {
+      fail(`${page.route}: decorative arena grid is missing presentation semantics`);
+    }
+    if (image.src !== '/arena-grid.svg' && image.alt === '') {
+      fail(`${page.route}: non-decorative image ${image.src} has an empty alt`);
+    }
   }
   for (const json of page.jsonLd) {
     try {
