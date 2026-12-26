@@ -10,17 +10,22 @@ export function getStaticPaths() {
 const game = getGame(Astro.params.slug || '');
 if (!game) return Astro.redirect('/');
 const items = getTierItems(game.slug);
+const isRivals = game.slug === 'rivals';
 ---
 
-<BaseLayout title={`${game.name} Tier List`} description={game.seo.tierList} path={`/tier-list/${game.slug}/`}>
+<BaseLayout title={isRivals ? 'Roblox RIVALS Tier List: Starter Loadout Archetypes' : `${game.name} Tier List`} description={game.seo.tierList} path={`/tier-list/${game.slug}/`}>
   <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
     <div class="mb-6 flex flex-col justify-between gap-4 md:flex-row md:items-end">
       <div>
         <p class="text-sm font-black uppercase tracking-[0.2em] text-mint">Tier list</p>
         <h1 class="mt-2 text-4xl font-black text-white md:text-5xl">{game.name} Tier List</h1>
-        <p class="mt-3 max-w-3xl text-white/68">A compact starter board for matchup planning. Entries marked as watchlist or editorial will be tightened after live in-game verification.</p>
+        {isRivals ? (
+          <p class="mt-3 max-w-3xl text-white/68">Compare three starter loadout archetypes: Precision Control, Rush Entry, and Balanced Flex. These are editorial examples, not a ranking of named weapons or the current patch. For live game and update information, see <a href="https://www.roblox.com/games/17625359962/RIVALS" class="font-semibold text-mint underline">RIVALS on Roblox</a>.</p>
+        ) : (
+          <p class="mt-3 max-w-3xl text-white/68">A compact starter board for matchup planning. Entries marked as watchlist or editorial will be tightened after live in-game verification.</p>
+        )}
       </div>
-      <a href={`/compare/${game.slug}/`} class="rounded-md bg-mint px-4 py-3 text-center font-black text-ink shadow-glow transition hover:bg-lime">Compare picks</a>
+      <a href={`/compare/${game.slug}/`} class="rounded-md bg-mint px-4 py-3 text-center font-black text-ink shadow-glow transition hover:bg-lime">{isRivals ? 'Compare starter loadouts' : 'Compare picks'}</a>
     </div>
     <TierTable items={items} />
   </section>
