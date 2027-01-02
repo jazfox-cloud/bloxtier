@@ -20,5 +20,12 @@ const items = getTierItems(game.slug);
       <p class="mt-3 max-w-3xl text-white/68">Pick two entries and compare their pressure, mobility, control, and consistency profiles. This is designed for quick matchup thinking, not fake official stats.</p>
     </div>
     <CompareTool items={items} />
+    {game.slug === 'rivals' && (
+      <section id="read-the-comparison" class="mt-6">
+        <h2 class="text-xl font-black text-white">Which trade-off matters to you?</h2>
+        <p class="mt-3 max-w-3xl text-white/68">Try Rush Entry in Pick A and Balanced Flex in Pick B. Look at mobility first: the cards show 86 for Rush Entry and 74 for Balanced Flex. Now read consistency: the order flips, 70 to 86. A higher bar in one row doesn’t make that pick the better choice in every row.</p>
+        <p class="mt-3 max-w-3xl text-white/68">Keep one pick fixed and change the other. Compare the same row across both cards, then read each card’s Watch note before choosing a trade-off. These numbers describe BloxTier’s example playstyles. A consistency score of 86 is not an 86% win rate, a weapon stat or a measurement from the current game.</p>
+      </section>
+    )}
   </section>
 </BaseLayout>
